@@ -684,6 +684,82 @@
     @media (prefers-reduced-motion: reduce) {
       .modal-backdrop, .modal-box, .modal-box.swap { animation: none; }
     }
+    /* ---------- компьютер: всё по центру ---------- */
+    @media (min-width: 761px) {
+      .hero .wrap { text-align: center; }
+      .hero h1, .hero p { margin-left: auto; margin-right: auto; }
+      section h2, section .eyebrow { text-align: center; }
+      .about-grid { justify-items: center; text-align: center; }
+      .about-grid p { margin-left: auto; margin-right: auto; }
+      .banner, .cups { max-width: 1000px; margin-left: auto; margin-right: auto; }
+      .gallery { max-width: 960px; margin-left: auto; margin-right: auto; }
+      .contact-grid { justify-items: center; text-align: center; }
+      .contact-list { max-width: 420px; margin: 0 auto; }
+      #feedback { margin: 0 auto; max-width: 520px; text-align: left; }
+      .site-footer .wrap { justify-content: center; text-align: center; }
+      .menu-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 20px; }
+      .menu-grid .card { flex: 0 0 calc((100% - 5 * 20px) / 6); }
+      .card .info { text-align: center; }
+      .sizes { justify-content: center; }
+    }
+    @media (min-width: 761px) and (max-width: 1000px) {
+      .menu-grid .card { flex-basis: calc((100% - 3 * 20px) / 4); }
+    }
+
+    /* ---------- телефон: меньше и спокойнее ---------- */
+    @media (max-width: 760px) {
+      .menu-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
+      .menu-grid .card { flex: 0 0 calc((100% - 2 * 20px) / 3); }
+    }
+    @media (max-width: 560px) {
+      section { padding: 88px 0; }
+      .menu-grid { gap: 52px 24px; }
+      .menu-grid .card { flex: 0 0 calc((100% - 24px) / 2); }
+      .card .sizes { display: none; }
+      .modal { place-items: start center; }
+      .modal .modal-arrow { top: 146px; width: 44px; height: 44px; margin-top: -22px; font-size: 22px; }
+      .modal .modal-arrow.prev { left: 12px; }
+      .modal .modal-arrow.next { right: 12px; }
+      .modal-info .glass { padding: 18px; }
+    }
+
+    /* ---------- окно товара: стрелки по бокам, стеклянная панель, появление элементов ---------- */
+    .modal-arrow {
+      position: absolute; top: 50%; z-index: 3;
+      width: 54px; height: 54px; margin-top: -27px; border-radius: 50%;
+      border: 1px solid rgba(29, 29, 27, 0.15);
+      background: rgba(255, 255, 255, 0.7);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: var(--ink); font: inherit; font-size: 26px; line-height: 1; cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+    .modal-arrow:hover, .modal-arrow:focus-visible { background: var(--ink); color: var(--bg); transform: scale(1.06); outline: none; }
+    .modal-arrow.prev { left: 28px; }
+    .modal-arrow.next { right: 28px; }
+    .modal-info { position: relative; overflow: hidden; }
+    .modal-info::before {
+      content: ""; position: absolute; inset: -40px; z-index: 0;
+      background: var(--photo, none) center / cover no-repeat;
+      filter: blur(28px) saturate(1.1); opacity: 0.5; transform: scale(1.1);
+    }
+    .modal-info > * { position: relative; z-index: 1; }
+    .glass {
+      display: flex; flex-direction: column; gap: 16px;
+      padding: 22px 24px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.42);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .glass .modal-desc { margin: 0; }
+    .glass .kbju { margin: 0; border-color: rgba(29, 29, 27, 0.2); }
+    .modal-box.enter .modal-media,
+    .modal-box.enter .modal-info > * { animation: item-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+    .modal-box.enter .modal-info > :nth-child(2) { animation-delay: 0.06s; }
+    .modal-box.enter .modal-info > :nth-child(3) { animation-delay: 0.12s; }
+    .modal-box.enter .modal-info > :nth-child(4) { animation-delay: 0.18s; }
+    .modal-box.enter .modal-info > :nth-child(5) { animation-delay: 0.24s; }
+    .modal-box.enter .modal-info > :nth-child(6) { animation-delay: 0.3s; }
+    @keyframes item-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 36px)); } }
   </style>
 </head>
 <body>
@@ -1111,9 +1187,9 @@
   </script>
   <div class="modal" id="product" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
+    <button class="modal-arrow prev" type="button" aria-label="Предыдущий товар">‹</button>
+    <button class="modal-arrow next" type="button" aria-label="Следующий товар">›</button>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="p-name">
-      <button class="modal-ctl prev" type="button" aria-label="Предыдущий товар">‹</button>
-      <button class="modal-ctl next" type="button" aria-label="Следующий товар">›</button>
       <button class="modal-ctl close" type="button" data-close aria-label="Закрыть">×</button>
       <div class="modal-media">
         <img id="p-img" alt="" hidden>
@@ -1122,6 +1198,7 @@
       <div class="modal-info">
         <p class="eyebrow" id="p-group"></p>
         <h2 class="modal-name" id="p-name"></h2>
+        <div class="glass">
         <p class="modal-desc" id="p-desc"></p>
         <p class="kbju-cap">КБЖУ на 100 г / 100 мл</p>
         <dl class="kbju">
@@ -1130,6 +1207,7 @@
           <div><dt>Жиры</dt><dd id="k-f">—</dd></div>
           <div><dt>Углеводы</dt><dd id="k-c">—</dd></div>
         </dl>
+        </div>
         <p class="modal-price"><span id="p-price"></span><small id="p-note"></small></p>
         <ul class="modal-sizes" id="p-sizes"></ul>
         <a class="btn btn-solid modal-buy" href="#contact" data-close>Заказать</a>
@@ -1372,6 +1450,7 @@
         var card = cards[i];
         var nm = nameOf(card);
         var img = card.querySelector('.media img');
+        modal.style.setProperty('--photo', img ? 'url("' + img.src + '")' : 'none');
         if (img) {
           el.img.src = img.src; el.img.alt = img.alt; el.img.hidden = false; el.ph.hidden = true;
         } else {
@@ -1416,6 +1495,7 @@
         current = i;
         opener = from;
         render(i);
+        enterAnim(1);
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.documentElement.style.overflow = 'hidden';
@@ -1435,10 +1515,19 @@
       }
 
       var busy = false;
+      /* новые элементы окна появляются по очереди, со стороны, откуда пришёл свайп */
+      function enterAnim(dir) {
+        box.style.setProperty('--dir', dir);
+        box.classList.remove('enter');
+        void box.offsetWidth;
+        box.classList.add('enter');
+      }
+
       function step(d) {
         current = (current + d + cards.length) % cards.length;
         render(current);
         box.scrollTop = 0;
+        enterAnim(-d);
       }
 
       /* уезжает текущий товар, въезжает следующий (d = +1) или предыдущий (d = -1) */
@@ -1519,7 +1608,7 @@
         if (e.key === 'ArrowLeft') { slide(-1); return; }
         if (e.key === 'ArrowRight') { slide(1); return; }
         if (e.key === 'Tab') {
-          var f = Array.prototype.slice.call(box.querySelectorAll('button, a[href]'))
+          var f = Array.prototype.slice.call(modal.querySelectorAll('button, a[href]'))
             .filter(function (n) { return n.offsetParent !== null; });
           if (!f.length) return;
           var first = f[0], last = f[f.length - 1];
